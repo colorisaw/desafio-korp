@@ -1,0 +1,7 @@
+.git
+.gitignore
+*.md
+.dockerignore
+ansible/
+monitoring/
+nginx/
