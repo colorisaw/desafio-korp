@@ -4,19 +4,25 @@
   "metadata": {
     "name": "adfq8kk",
     "namespace": "default",
-    "uid": "09f95722-8ec6-4d46-8f26-f76548e6798e",
-    "resourceVersion": "1785682499792012",
-    "generation": 9,
-    "creationTimestamp": "2026-08-02T13:49:16Z",
+    "uid": "462d952d-e967-4ca9-a83a-c27d7c8e2fdf",
+    "resourceVersion": "1785686461476016",
+    "generation": 7,
+    "creationTimestamp": "2026-08-02T15:15:22Z",
     "labels": {
-      "grafana.app/deprecatedInternalID": "3249995244920832"
+      "grafana.app/deprecatedInternalID": "3271662795624448"
     },
     "annotations": {
-      "grafana.app/createdBy": "user:aftz120o314hsb",
+      "grafana.app/createdBy": "access-policy:service",
       "grafana.app/folder": "",
+      "grafana.app/managedBy": "classic-file-provisioning",
+      "grafana.app/managerAllowsEdits": "true",
+      "grafana.app/managerId": "Projeto Korp",
       "grafana.app/saved-from-ui": "Grafana v13.1.1 (a9cee6e172)",
-      "grafana.app/updatedBy": "user:aftz120o314hsb",
-      "grafana.app/updatedTimestamp": "2026-08-02T14:54:59Z"
+      "grafana.app/sourceChecksum": "125a2b7352c0be1befe7a8d930f14be9",
+      "grafana.app/sourcePath": "/etc/grafana/provisioning/dashboards/json/http-server-projeto-korp-dashboard.json",
+      "grafana.app/sourceTimestamp": "1785684016000",
+      "grafana.app/updatedBy": "user:cftz96yhm7ugwb",
+      "grafana.app/updatedTimestamp": "2026-08-02T16:01:01Z"
     }
   },
   "spec": {
@@ -94,11 +100,11 @@
                 },
                 "legend": {
                   "calcs": [],
-                  "displayMode": "list",
+                  "displayMode": "table",
                   "enableFacetedFilter": false,
                   "overflow": "ellipsis",
                   "placement": "bottom",
-                  "showLegend": true
+                  "showLegend": false
                 },
                 "tooltip": {
                   "hideZeros": false,
@@ -108,6 +114,7 @@
               },
               "fieldConfig": {
                 "defaults": {
+                  "unit": "none",
                   "thresholds": {
                     "mode": "absolute",
                     "steps": [
@@ -122,19 +129,21 @@
                     ]
                   },
                   "color": {
-                    "mode": "palette-classic"
+                    "mode": "palette-classic",
+                    "seriesBy": "last"
                   },
                   "custom": {
                     "axisBorderShow": false,
                     "axisCenteredZero": false,
                     "axisColorMode": "text",
+                    "axisGridShow": true,
                     "axisLabel": "",
                     "axisPlacement": "auto",
                     "barAlignment": 0,
                     "barWidthFactor": 0.6,
                     "drawStyle": "line",
-                    "fillOpacity": 0,
-                    "gradientMode": "none",
+                    "fillOpacity": 50,
+                    "gradientMode": "opacity",
                     "hideFrom": {
                       "legend": false,
                       "tooltip": false,
@@ -142,6 +151,9 @@
                     },
                     "insertNulls": false,
                     "lineInterpolation": "linear",
+                    "lineStyle": {
+                      "fill": "solid"
+                    },
                     "lineWidth": 1,
                     "pointSize": 5,
                     "scaleDistribution": {
@@ -218,7 +230,7 @@
                   "enableFacetedFilter": false,
                   "overflow": "ellipsis",
                   "placement": "bottom",
-                  "showLegend": true
+                  "showLegend": false
                 },
                 "tooltip": {
                   "hideZeros": false,
@@ -228,6 +240,7 @@
               },
               "fieldConfig": {
                 "defaults": {
+                  "unit": "none",
                   "thresholds": {
                     "mode": "absolute",
                     "steps": [
@@ -242,7 +255,8 @@
                     ]
                   },
                   "color": {
-                    "mode": "palette-classic"
+                    "mode": "palette-classic",
+                    "seriesBy": "last"
                   },
                   "custom": {
                     "axisBorderShow": false,
@@ -253,8 +267,8 @@
                     "barAlignment": 0,
                     "barWidthFactor": 0.6,
                     "drawStyle": "line",
-                    "fillOpacity": 0,
-                    "gradientMode": "none",
+                    "fillOpacity": 50,
+                    "gradientMode": "opacity",
                     "hideFrom": {
                       "legend": false,
                       "tooltip": false,
@@ -262,6 +276,9 @@
                     },
                     "insertNulls": false,
                     "lineInterpolation": "linear",
+                    "lineStyle": {
+                      "fill": "solid"
+                    },
                     "lineWidth": 1,
                     "pointSize": 5,
                     "scaleDistribution": {
@@ -402,26 +419,13 @@
           {
             "kind": "GridLayoutItem",
             "spec": {
-              "x": 0,
+              "x": 6,
               "y": 0,
               "width": 12,
               "height": 8,
               "element": {
                 "kind": "ElementReference",
-                "name": "panel-1"
-              }
-            }
-          },
-          {
-            "kind": "GridLayoutItem",
-            "spec": {
-              "x": 12,
-              "y": 0,
-              "width": 12,
-              "height": 8,
-              "element": {
-                "kind": "ElementReference",
-                "name": "panel-2"
+                "name": "panel-3"
               }
             }
           },
@@ -434,7 +438,20 @@
               "height": 8,
               "element": {
                 "kind": "ElementReference",
-                "name": "panel-3"
+                "name": "panel-1"
+              }
+            }
+          },
+          {
+            "kind": "GridLayoutItem",
+            "spec": {
+              "x": 12,
+              "y": 8,
+              "width": 12,
+              "height": 8,
+              "element": {
+                "kind": "ElementReference",
+                "name": "panel-2"
               }
             }
           }
@@ -447,7 +464,7 @@
     "tags": [],
     "timeSettings": {
       "timezone": "browser",
-      "from": "now-3h",
+      "from": "now-15m",
       "to": "now",
       "autoRefresh": "5s",
       "autoRefreshIntervals": [
