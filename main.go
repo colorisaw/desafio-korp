@@ -5,6 +5,10 @@ import (
 	"log"
 	"net/http"
 	"time"
+
+	"github.com/prometheus/client_golang/prometheus"
+	"github.com/prometheus/client_golang/prometheus/promauto"
+	"github.com/prometheus/client_golang/prometheus/promhttp"
 )
 
 type Response struct {
@@ -12,7 +16,19 @@ type Response struct {
 	Horario string `json:"horario"`
 }
 
+var (
+	httpRequestsTotal = promauto.NewCounter(prometheus.CounterOpts{
+		Name: "http_requests_total",
+		Help: "Total de requisições HTTP recebidas",
+	})
+	serviceUp         = promauto.NewGauge(prometheus.GaugeOpts{
+		Name: "service_up",
+		Help: "1 se o serviço está up, 0 se está down",
+	})
+)
+
 func projetoKorpHandler(w http.ResponseWriter, r *http.Request) {
+	httpRequestsTotal.Inc()
 	if r.Method != http.MethodGet {
 		http.Error(w, "method not allowed", http.StatusMethodNotAllowed)
 		return
@@ -29,8 +45,20 @@ func projetoKorpHandler(w http.ResponseWriter, r *http.Request) {
 	}
 }
 
+func healthHandler(w http.ResponseWriter, r *http.Request) {
+	if r.Method != http.MethodGet {
+		http.Error(w, "method not allowed", http.StatusMethodNotAllowed)
+		return
+	}
+	w.WriteHeader(http.StatusOK)
+	w.Write([]byte("{\"status\":\"ok\"}"))
+}
+
 func main() {
+	serviceUp.Set(1)
 	http.HandleFunc("/projeto-korp", projetoKorpHandler)
+	http.HandleFunc("/health", healthHandler)
+	http.Handle("/metrics", promhttp.Handler())
 	log.Println("http-server-projeto-korp listening on :8080")
 	log.Fatal(http.ListenAndServe(":8080", nil))
 }
