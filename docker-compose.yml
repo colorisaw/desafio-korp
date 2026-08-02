@@ -6,7 +6,7 @@ services:
       - korp-network
   
   nginx:
-    image: nginx:latest
+    image: nginx:1.27
     container_name: nginx
     ports:
       - "80:80"
@@ -18,7 +18,7 @@ services:
       - http-server-projeto-korp
 
   prometheus:
-    image: prom/prometheus:latest
+    image: prom/prometheus:v2.x
     container_name: prometheus
     volumes:
       - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
@@ -44,4 +44,4 @@ services:
 
 networks:
   korp-network:
-    driver: bridge
+    external: true
