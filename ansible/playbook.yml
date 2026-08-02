@@ -1,0 +1,100 @@
+---
+  - name: Provisionando ambiente Projeto Korp
+    hosts: korp
+    become: true
+    vars:
+      project_dir: "{{ playbook_dir }}/.."
+      docker_apt_packages:
+        - ca-certificates
+        - curl
+        - gnupg
+      docker_packages:
+        - docker-ce
+        - docker-ce-cli
+        - containerd.io
+        - docker-buildx-plugin
+        - docker-compose-plugin
+  
+    tasks:
+      - name: Atualizando cache do apt
+        ansible.builtin.apt:
+          update_cache: true
+          cache_valid_time: 3600
+  
+      - name: Instalando dependências para o repo Docker
+        ansible.builtin.apt:
+          name: "{{ docker_apt_packages }}"
+          state: present
+  
+      - name: Criando diretório de keyrings
+        ansible.builtin.file:
+          path: /etc/apt/keyrings
+          state: directory
+          mode: "0755"
+  
+      - name: Baixando chave GPG do Docker
+        ansible.builtin.get_url:
+          url: https://download.docker.com/linux/ubuntu/gpg
+          dest: /etc/apt/keyrings/docker.asc
+          mode: "0644"
+  
+      - name: Adicionando repo apt do Docker
+        ansible.builtin.apt_repository:
+          repo: >-
+            deb [arch=amd64 signed-by=/etc/apt/keyrings/docker.asc]
+            https://download.docker.com/linux/ubuntu
+            {{ ansible_distribution_release }} stable
+          filename: docker
+          state: present
+  
+      - name: Atualizando cache após adicionar repo Docker
+        ansible.builtin.apt:
+          update_cache: true
+
+      - name: Instalando plugin Docker Engine/Compose
+        ansible.builtin.apt:
+          name: "{{ docker_packages }}"
+          state: present
+  
+      - name: Garantindo o serviço Docker ativo
+        ansible.builtin.service:
+          name: docker
+          state: started
+          enabled: true
+  
+      - name: Adicionando usuário atual ao grupo docker
+        ansible.builtin.user:
+          name: "{{ ansible_user_id | default(lookup('env', 'USER')) }}"
+          groups: docker
+          append: true
+        when: ansible_connection == 'local'
+  
+      - name: Criando rede Docker bridge korp-network
+        community.docker.docker_network:
+          name: korp-network
+          driver: bridge
+          state: present
+  
+      - name: Subindo stack com Docker Compose (build incluso)
+        community.docker.docker_compose_v2:
+          project_src: "{{ project_dir }}"
+          build: always
+          state: present
+          pull: missing
+  
+      - name: Aguardando e validando GET /projeto-korp
+        ansible.builtin.uri:
+          url: http://localhost/projeto-korp
+          method: GET
+          return_content: true
+          status_code: 200
+        register: korp_response
+        retries: 15
+        delay: 2
+        until: korp_response.status == 200
+  
+      - name: Exibindo resposta do serviço no console
+        ansible.builtin.debug:
+          msg:
+            - "Status HTTP: {{ korp_response.status }}"
+            - "Body: {{ korp_response.json | default(korp_response.content) }}"
