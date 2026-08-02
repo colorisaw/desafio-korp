@@ -18,7 +18,7 @@ services:
       - http-server-projeto-korp
 
   prometheus:
-    image: prom/prometheus:v2.x
+    image: prom/prometheus:v2.52.0
     container_name: prometheus
     volumes:
       - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
@@ -37,6 +37,8 @@ services:
     environment:
       - GF_SECURITY_ADMIN_USER=admin
       - GF_SECURITY_ADMIN_PASSWORD=admin
+    volumes:
+      - ./monitoring/grafana/provisioning:/etc/grafana/provisioning:ro
     networks:
       - korp-network
     depends_on:
