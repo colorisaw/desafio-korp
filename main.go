@@ -17,18 +17,47 @@ type Response struct {
 }
 
 var (
-	httpRequestsTotal = promauto.NewCounter(prometheus.CounterOpts{
-		Name: "http_requests_total",
-		Help: "Total de requisições HTTP recebidas",
-	})
-	serviceUp         = promauto.NewGauge(prometheus.GaugeOpts{
-		Name: "service_up",
-		Help: "1 se o serviço está up, 0 se está down",
-	})
+	httpRequestsTotal = promauto.NewCounterVec(
+		prometheus.CounterOpts{
+			Name: "http_requests_total",
+			Help: "Total de requisições HTTP processadas.",
+		},
+		[]string{"method", "handler", "status"},
+	)
 )
 
+type responseWriterInterceptor struct {
+	http.ResponseWriter
+	statusCode int
+}
+
+func (w *responseWriterInterceptor) WriteHeader(statusCode int) {
+	w.statusCode = statusCode
+	w.ResponseWriter.WriteHeader(statusCode)
+}
+
+func prometheusMiddleware(next http.HandlerFunc, handlerName string) http.HandlerFunc {
+	return func(w http.ResponseWriter, r *http.Request) {
+		start := time.Now()
+		
+		interceptor := &responseWriterInterceptor{
+			ResponseWriter: w,
+			statusCode:     http.StatusOK,
+		}
+
+		next(interceptor, r)
+
+		httpRequestsTotal.WithLabelValues(
+			r.Method,
+			handlerName,
+			http.StatusText(interceptor.statusCode),
+		).Inc()
+		
+		_ = start 
+	}
+}
+
 func projetoKorpHandler(w http.ResponseWriter, r *http.Request) {
-	httpRequestsTotal.Inc()
 	if r.Method != http.MethodGet {
 		http.Error(w, "method not allowed", http.StatusMethodNotAllowed)
 		return
@@ -55,10 +84,11 @@ func healthHandler(w http.ResponseWriter, r *http.Request) {
 }
 
 func main() {
-	serviceUp.Set(1)
-	http.HandleFunc("/projeto-korp", projetoKorpHandler)
-	http.HandleFunc("/health", healthHandler)
+	http.HandleFunc("/projeto-korp", prometheusMiddleware(projetoKorpHandler, "/projeto-korp"))
+	http.HandleFunc("/health", prometheusMiddleware(healthHandler, "/health"))
+	
 	http.Handle("/metrics", promhttp.Handler())
+
 	log.Println("http-server-projeto-korp listening on :8080")
 	log.Fatal(http.ListenAndServe(":8080", nil))
 }
