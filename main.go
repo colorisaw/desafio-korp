@@ -4,6 +4,7 @@ import (
 	"encoding/json"
 	"log"
 	"net/http"
+	"strconv"
 	"time"
 
 	"github.com/prometheus/client_golang/prometheus"
@@ -50,7 +51,7 @@ func prometheusMiddleware(next http.HandlerFunc, handlerName string) http.Handle
 		httpRequestsTotal.WithLabelValues(
 			r.Method,
 			handlerName,
-			http.StatusText(interceptor.statusCode),
+			strconv.Itoa(interceptor.statusCode),
 		).Inc()
 		
 		_ = start 
@@ -83,9 +84,14 @@ func healthHandler(w http.ResponseWriter, r *http.Request) {
 	w.Write([]byte("{\"status\":\"ok\"}"))
 }
 
+func errorHandler(w http.ResponseWriter, r *http.Request) {
+    http.Error(w, "[SIMULATED] Database is down!", http.StatusInternalServerError)
+}
+
 func main() {
 	http.HandleFunc("/projeto-korp", prometheusMiddleware(projetoKorpHandler, "/projeto-korp"))
 	http.HandleFunc("/health", prometheusMiddleware(healthHandler, "/health"))
+	http.HandleFunc("/error", prometheusMiddleware(errorHandler, "/error"))
 	
 	http.Handle("/metrics", promhttp.Handler())
 

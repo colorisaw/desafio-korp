@@ -3,17 +3,60 @@
   "kind": "Dashboard",
   "metadata": {
     "name": "adfq8kk",
-    "uid": "462d952d-e967-4ca9-a83a-c27d7c8e2fdf"
+    "namespace": "default",
+    "uid": "462d952d-e967-4ca9-a83a-c27d7c8e2fdf",
+    "resourceVersion": "1785686461476016",
+    "generation": 7,
+    "creationTimestamp": "2026-08-02T15:15:22Z",
+    "labels": {
+      "grafana.app/deprecatedInternalID": "3271662795624448"
+    },
+    "annotations": {
+      "grafana.app/createdBy": "access-policy:service",
+      "grafana.app/folder": "",
+      "grafana.app/managedBy": "classic-file-provisioning",
+      "grafana.app/managerAllowsEdits": "true",
+      "grafana.app/managerId": "Projeto Korp",
+      "grafana.app/saved-from-ui": "Grafana v13.1.1 (a9cee6e172)",
+      "grafana.app/sourceChecksum": "125a2b7352c0be1befe7a8d930f14be9",
+      "grafana.app/sourcePath": "/etc/grafana/provisioning/dashboards/json/http-server-projeto-korp-dashboard.json",
+      "grafana.app/sourceTimestamp": "1785684016000",
+      "grafana.app/updatedBy": "user:cftz96yhm7ugwb",
+      "grafana.app/updatedTimestamp": "2026-08-02T16:01:01Z"
+    }
   },
   "spec": {
+    "annotations": [
+      {
+        "kind": "AnnotationQuery",
+        "spec": {
+          "query": {
+            "kind": "DataQuery",
+            "group": "grafana",
+            "version": "v0",
+            "datasource": {
+              "name": "-- Grafana --"
+            },
+            "spec": {}
+          },
+          "enable": true,
+          "hide": true,
+          "iconColor": "rgba(0, 211, 255, 1)",
+          "name": "Annotations & Alerts",
+          "builtIn": true
+        }
+      }
+    ],
+    "cursorSync": "Off",
     "editable": true,
     "elements": {
       "panel-1": {
         "kind": "Panel",
         "spec": {
           "id": 1,
-          "title": "Requests Rate (by Status)",
-          "description": "Taxa de requisições por segundo separada por Status HTTP (1m span)",
+          "title": "Requests rate (by Status)",
+          "description": "Displays requests rate for 1m span separated by HTTP Status",
+          "links": [],
           "data": {
             "kind": "QueryGroup",
             "spec": {
@@ -29,15 +72,20 @@
                         "name": "prometheus"
                       },
                       "spec": {
-                        "expr": "sum by (status) (rate(http_requests_total[1m]))",
-                        "legendFormat": "Status {{status}}",
+                        "editorMode": "code",
+                        "expr": "sum by (handler, status) (rate(http_requests_total[1m])) and on() (max(up{job=\"http-server-projeto-korp\"}) == 1)",
+                        "instant": false,
+                        "legendFormat": "Status {{status}}, Handler {{handler}}",
                         "range": true
                       }
                     },
-                    "refId": "A"
+                    "refId": "A",
+                    "hidden": false
                   }
                 }
-              ]
+              ],
+              "transformations": [],
+              "queryOptions": {}
             }
           },
           "vizConfig": {
@@ -46,17 +94,81 @@
             "version": "13.1.1",
             "spec": {
               "options": {
+                "annotations": {
+                  "clustering": -1,
+                  "multiLane": false
+                },
                 "legend": {
+                  "calcs": [],
                   "displayMode": "table",
-                  "placement": "bottom"
+                  "enableFacetedFilter": false,
+                  "overflow": "ellipsis",
+                  "placement": "bottom",
+                  "showLegend": true
+                },
+                "tooltip": {
+                  "hideZeros": false,
+                  "mode": "single",
+                  "sort": "none"
                 }
               },
               "fieldConfig": {
                 "defaults": {
+                  "unit": "none",
+                  "thresholds": {
+                    "mode": "absolute",
+                    "steps": [
+                      {
+                        "value": 0,
+                        "color": "green"
+                      },
+                      {
+                        "value": 80,
+                        "color": "red"
+                      }
+                    ]
+                  },
+                  "color": {
+                    "mode": "palette-classic",
+                    "seriesBy": "last"
+                  },
                   "custom": {
+                    "axisBorderShow": false,
+                    "axisCenteredZero": false,
+                    "axisColorMode": "text",
+                    "axisGridShow": true,
+                    "axisLabel": "",
+                    "axisPlacement": "auto",
+                    "barAlignment": 0,
+                    "barWidthFactor": 0.6,
                     "drawStyle": "line",
-                    "fillOpacity": 20,
-                    "lineWidth": 2
+                    "fillOpacity": 50,
+                    "gradientMode": "opacity",
+                    "hideFrom": {
+                      "legend": false,
+                      "tooltip": false,
+                      "viz": false
+                    },
+                    "insertNulls": false,
+                    "lineInterpolation": "linear",
+                    "lineStyle": {
+                      "fill": "solid"
+                    },
+                    "lineWidth": 1,
+                    "pointSize": 5,
+                    "scaleDistribution": {
+                      "type": "linear"
+                    },
+                    "showPoints": "auto",
+                    "showValues": false,
+                    "spanNulls": false,
+                    "stacking": {
+                      "group": "A",
+                      "mode": "none"
+                    },
+                    "thresholdsStyle": {
+                      "mode": "off"
+                    }
                   }
                 },
                 "overrides": []
@@ -69,8 +181,9 @@
         "kind": "Panel",
         "spec": {
           "id": 2,
-          "title": "Total Requests Volume (5m)",
-          "description": "Soma total de requisições nos últimos 5 minutos",
+          "title": "Total requests",
+          "description": "Displays application total requests for past 5 minutes",
+          "links": [],
           "data": {
             "kind": "QueryGroup",
             "spec": {
@@ -86,15 +199,19 @@
                         "name": "prometheus"
                       },
                       "spec": {
-                        "expr": "sum(increase(http_requests_total[5m]))",
-                        "legendFormat": "Total Requests",
+                        "editorMode": "code",
+                        "expr": "sum(increase(http_requests_total[5m])) and on() (max(up{job=\"http-server-projeto-korp\"}) == 1)",
+                        "legendFormat": "Total",
                         "range": true
                       }
                     },
-                    "refId": "A"
+                    "refId": "A",
+                    "hidden": false
                   }
                 }
-              ]
+              ],
+              "transformations": [],
+              "queryOptions": {}
             }
           },
           "vizConfig": {
@@ -103,17 +220,80 @@
             "version": "13.1.1",
             "spec": {
               "options": {
+                "annotations": {
+                  "clustering": -1,
+                  "multiLane": false
+                },
                 "legend": {
+                  "calcs": [],
                   "displayMode": "list",
-                  "placement": "bottom"
+                  "enableFacetedFilter": false,
+                  "overflow": "ellipsis",
+                  "placement": "bottom",
+                  "showLegend": false
+                },
+                "tooltip": {
+                  "hideZeros": false,
+                  "mode": "single",
+                  "sort": "none"
                 }
               },
               "fieldConfig": {
                 "defaults": {
+                  "unit": "none",
+                  "thresholds": {
+                    "mode": "absolute",
+                    "steps": [
+                      {
+                        "value": 0,
+                        "color": "green"
+                      },
+                      {
+                        "value": 80,
+                        "color": "red"
+                      }
+                    ]
+                  },
+                  "color": {
+                    "mode": "palette-classic",
+                    "seriesBy": "last"
+                  },
                   "custom": {
+                    "axisBorderShow": false,
+                    "axisCenteredZero": false,
+                    "axisColorMode": "text",
+                    "axisLabel": "",
+                    "axisPlacement": "auto",
+                    "barAlignment": 0,
+                    "barWidthFactor": 0.6,
                     "drawStyle": "line",
                     "fillOpacity": 50,
-                    "lineWidth": 1
+                    "gradientMode": "opacity",
+                    "hideFrom": {
+                      "legend": false,
+                      "tooltip": false,
+                      "viz": false
+                    },
+                    "insertNulls": false,
+                    "lineInterpolation": "linear",
+                    "lineStyle": {
+                      "fill": "solid"
+                    },
+                    "lineWidth": 1,
+                    "pointSize": 5,
+                    "scaleDistribution": {
+                      "type": "linear"
+                    },
+                    "showPoints": "auto",
+                    "showValues": false,
+                    "spanNulls": false,
+                    "stacking": {
+                      "group": "A",
+                      "mode": "none"
+                    },
+                    "thresholdsStyle": {
+                      "mode": "off"
+                    }
                   }
                 },
                 "overrides": []
@@ -127,7 +307,8 @@
         "spec": {
           "id": 3,
           "title": "Prometheus Scrape Status",
-          "description": "Se cair para DOWN, o Prometheus perdeu a conexão com a App Go (Problema de Infra)",
+          "description": "Se cair para DOWN, o Prometheus perdeu a conexão com a App Go",
+          "links": [],
           "data": {
             "kind": "QueryGroup",
             "spec": {
@@ -143,15 +324,19 @@
                         "name": "prometheus"
                       },
                       "spec": {
+                        "editorMode": "code",
                         "expr": "up{job=\"http-server-projeto-korp\"}",
-                        "legendFormat": "Scrape Status",
+                        "legendFormat": "__auto",
                         "range": true
                       }
                     },
-                    "refId": "A"
+                    "refId": "A",
+                    "hidden": false
                   }
                 }
-              ]
+              ],
+              "transformations": [],
+              "queryOptions": {}
             }
           },
           "vizConfig": {
@@ -161,29 +346,59 @@
             "spec": {
               "options": {
                 "colorMode": "background",
-                "graphMode": "none"
+                "graphMode": "none",
+                "justifyMode": "auto",
+                "orientation": "auto",
+                "percentChangeColorMode": "standard",
+                "reduceOptions": {
+                  "calcs": [
+                    "last"
+                  ],
+                  "fields": "",
+                  "values": false
+                },
+                "showPercentChange": false,
+                "text": {},
+                "textMode": "auto",
+                "wideLayout": true
               },
               "fieldConfig": {
                 "defaults": {
-                  "displayName": "Conexão Prometheus -> App",
+                  "displayName": "Status",
                   "min": 0,
                   "max": 1,
                   "mappings": [
                     {
                       "type": "value",
                       "options": {
-                        "0": { "text": "DOWN", "index": 1 },
-                        "1": { "text": "UP", "index": 0 }
+                        "0": {
+                          "text": "DOWN",
+                          "index": 1
+                        },
+                        "1": {
+                          "text": "UP",
+                          "index": 0
+                        }
                       }
                     }
                   ],
                   "thresholds": {
                     "mode": "absolute",
                     "steps": [
-                      { "value": 0, "color": "red" },
-                      { "value": 1, "color": "green" }
+                      {
+                        "value": 0,
+                        "color": "red"
+                      },
+                      {
+                        "value": 1,
+                        "color": "green"
+                      }
                     ]
-                  }
+                  },
+                  "color": {
+                    "mode": "thresholds"
+                  },
+                  "noValue": "No data available"
                 },
                 "overrides": []
               }
@@ -195,8 +410,9 @@
         "kind": "Panel",
         "spec": {
           "id": 4,
-          "title": "True Service Availability",
+          "title": "True Service Availability (%)",
           "description": "Porcentagem de requisições bem-sucedidas (Não-5xx) nos últimos 5 minutos",
+          "links": [],
           "data": {
             "kind": "QueryGroup",
             "spec": {
@@ -212,15 +428,19 @@
                         "name": "prometheus"
                       },
                       "spec": {
-                        "expr": "(sum(rate(http_requests_total{status!~\"5..\"}[5m])) / sum(rate(http_requests_total[5m]))) * 100",
-                        "legendFormat": "Availability (%)",
+                        "editorMode": "code",
+                        "expr": "((sum(rate(http_requests_total{status!~\"5..\"}[5m])) / sum(rate(http_requests_total[5m]))) * 100) and on() (max(up{job=\"http-server-projeto-korp\"}) == 1)",
+                        "legendFormat": "__auto",
                         "range": true
                       }
                     },
-                    "refId": "A"
+                    "refId": "A",
+                    "hidden": false
                   }
                 }
-              ]
+              ],
+              "transformations": [],
+              "queryOptions": {}
             }
           },
           "vizConfig": {
@@ -230,21 +450,49 @@
             "spec": {
               "options": {
                 "colorMode": "value",
-                "graphMode": "area"
+                "graphMode": "area",
+                "justifyMode": "auto",
+                "orientation": "auto",
+                "percentChangeColorMode": "standard",
+                "reduceOptions": {
+                  "calcs": [
+                    "last"
+                  ],
+                  "fields": "",
+                  "values": false
+                },
+                "showPercentChange": false,
+                "text": {},
+                "textMode": "auto",
+                "wideLayout": true
               },
               "fieldConfig": {
                 "defaults": {
                   "unit": "percent",
                   "min": 0,
                   "max": 100,
+                  "mappings": [],
                   "thresholds": {
                     "mode": "absolute",
                     "steps": [
-                      { "value": 0, "color": "red" },
-                      { "value": 95, "color": "orange" },
-                      { "value": 99, "color": "green" }
+                      {
+                        "value": 0,
+                        "color": "red"
+                      },
+                      {
+                        "value": 95,
+                        "color": "orange"
+                      },
+                      {
+                        "value": 99,
+                        "color": "green"
+                      }
                     ]
-                  }
+                  },
+                  "color": {
+                    "mode": "thresholds"
+                  },
+                  "noValue": "No data"
                 },
                 "overrides": []
               }
@@ -262,8 +510,8 @@
             "spec": {
               "x": 0,
               "y": 0,
-              "width": 8,
-              "height": 6,
+              "width": 6,
+              "height": 8,
               "element": {
                 "kind": "ElementReference",
                 "name": "panel-3"
@@ -273,10 +521,10 @@
           {
             "kind": "GridLayoutItem",
             "spec": {
-              "x": 8,
+              "x": 6,
               "y": 0,
-              "width": 16,
-              "height": 6,
+              "width": 18,
+              "height": 8,
               "element": {
                 "kind": "ElementReference",
                 "name": "panel-4"
@@ -287,7 +535,7 @@
             "kind": "GridLayoutItem",
             "spec": {
               "x": 0,
-              "y": 6,
+              "y": 8,
               "width": 12,
               "height": 8,
               "element": {
@@ -300,7 +548,7 @@
             "kind": "GridLayoutItem",
             "spec": {
               "x": 12,
-              "y": 6,
+              "y": 8,
               "width": 12,
               "height": 8,
               "element": {
@@ -312,12 +560,39 @@
         ]
       }
     },
+    "links": [],
+    "liveNow": false,
+    "preload": false,
+    "tags": [],
     "timeSettings": {
+      "timezone": "browser",
       "from": "now-15m",
       "to": "now",
       "autoRefresh": "5s",
-      "autoRefreshIntervals": ["5s", "10s", "30s", "1m", "5m"]
+      "autoRefreshIntervals": [
+        "5s",
+        "10s",
+        "30s",
+        "1m",
+        "5m",
+        "15m",
+        "30m",
+        "1h",
+        "2h",
+        "1d"
+      ],
+      "hideTimepicker": false,
+      "fiscalYearStartMonth": 0
     },
-    "title": "Projeto Korp - Application Status"
+    "title": "Projeto Korp Application Status",
+    "variables": [],
+    "preferences": {
+      "layout": {
+        "kind": "GridLayout",
+        "spec": {
+          "items": []
+        }
+      }
+    }
   }
 }

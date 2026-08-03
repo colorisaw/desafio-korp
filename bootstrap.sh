@@ -37,7 +37,7 @@ ansible-galaxy collection install community.docker
 
 echo "==> Executando playbook..."
 cd "${ANSIBLE_DIR}"
-ansible-playbook playbook.yml
+ansible-playbook playbook.yml -K
 
 echo
 echo "==> Pronto."
