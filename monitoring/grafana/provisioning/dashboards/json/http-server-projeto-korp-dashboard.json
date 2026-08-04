@@ -410,8 +410,8 @@
         "kind": "Panel",
         "spec": {
           "id": 4,
-          "title": "True Service Availability (%)",
-          "description": "Porcentagem de requisições bem-sucedidas (Não-5xx) nos últimos 5 minutos",
+          "title": "SLO (%)",
+          "description": "Porcentagem de requisições bem-sucedidas (Não-5xx) nos últimos 5 minutos. Deve estar igual ou acima de 99%",
           "links": [],
           "data": {
             "kind": "QueryGroup",
