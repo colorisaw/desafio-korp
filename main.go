@@ -90,7 +90,7 @@ func errorHandler(w http.ResponseWriter, r *http.Request) {
 
 func main() {
 	http.HandleFunc("/projeto-korp", prometheusMiddleware(projetoKorpHandler, "/projeto-korp"))
-	http.HandleFunc("/health", prometheusMiddleware(healthHandler, "/health"))
+	http.HandleFunc("/health", healthHandler)
 	http.HandleFunc("/error", prometheusMiddleware(errorHandler, "/error"))
 	
 	http.Handle("/metrics", promhttp.Handler())
