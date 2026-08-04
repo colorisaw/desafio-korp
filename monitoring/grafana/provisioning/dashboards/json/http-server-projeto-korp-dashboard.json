@@ -54,7 +54,7 @@
         "kind": "Panel",
         "spec": {
           "id": 1,
-          "title": "Requests rate (by Status)",
+          "title": "Requests rate by status (business)",
           "description": "Displays requests rate for 1m span separated by HTTP Status",
           "links": [],
           "data": {
@@ -181,7 +181,7 @@
         "kind": "Panel",
         "spec": {
           "id": 2,
-          "title": "Total requests",
+          "title": "Request volume 5m (business)",
           "description": "Displays application total requests for past 5 minutes",
           "links": [],
           "data": {
@@ -306,8 +306,8 @@
         "kind": "Panel",
         "spec": {
           "id": 3,
-          "title": "Prometheus Scrape Status",
-          "description": "Se cair para DOWN, o Prometheus perdeu a conexão com a App Go",
+          "title": "Target reachability (up)",
+          "description": "When status is DOWN, Prometheus lost the connection with the Go App",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -410,8 +410,8 @@
         "kind": "Panel",
         "spec": {
           "id": 4,
-          "title": "SLO (%)",
-          "description": "Porcentagem de requisições bem-sucedidas (Não-5xx) nos últimos 5 minutos. Deve estar igual ou acima de 99%",
+          "title": "Request success ratio (SLO) %",
+          "description": "% amount of successful requests (non-5xx) for the past 5 minutes. Should be equal or above 99%.",
           "links": [],
           "data": {
             "kind": "QueryGroup",
