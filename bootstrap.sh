@@ -45,4 +45,5 @@ echo "    App:         http://localhost/projeto-korp"
 echo "    Prometheus:  http://localhost:9090"
 echo "    Grafana:     http://localhost:3000  (admin / admin)"
 echo
-echo "    Teste/Gerar tráfego: curl http://localhost/projeto-korp"
+echo "    Teste/Gerar tráfego manualmete: curl http://localhost/projeto-korp"
+echo "    Teste/Gerar tráfego automatizado: ./mock.sh"
