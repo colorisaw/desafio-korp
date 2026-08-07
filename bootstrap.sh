@@ -11,7 +11,7 @@ echo "    Diretório: ${ROOT_DIR}"
 
 if [[ "$(uname -s)" != "Linux" ]]; then
   echo "Este script é para Ubuntu/Debian ou WSL2 (Linux)."
-  echo "No macOS/Windows nativo, consulte o README.md."
+  echo "No macOS/Windows nativo, consulte docs/local-setup.md."
   exit 1
 fi
 
