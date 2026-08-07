@@ -1,5 +1,6 @@
 # desafio-korp
-, com o objetivo de avaliar habilidades em desenvolvimento backend (Go), containers (Docker/Compose), redes, monitoramento (Prometheus/Grafana) e automação (Ansible) em ambiente Linux.
+
+Projeto criado para processo seletivo com o objetivo de avaliar habilidades em desenvolvimento backend (Go), containers (Docker/Compose), redes, monitoramento (Prometheus/Grafana) e automação (Ansible) em ambiente Linux.
 
 ## Proposta
 
