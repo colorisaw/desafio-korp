@@ -1,7 +1,5 @@
 # desafio-korp
 
-Projeto criado para processo seletivo com o objetivo de avaliar habilidades em desenvolvimento backend (Go), containers (Docker/Compose), redes, monitoramento (Prometheus/Grafana) e automação (Ansible) em ambiente Linux.
-
 ## Proposta
 
 Construir o serviço HTTP `http-server-projeto-korp` e a infraestrutura necessária para executá-lo de ponta a ponta em containers: proxy reverso com NGINX, observabilidade com Prometheus e Grafana, e provisionamento automatizado do ambiente via Ansible.
